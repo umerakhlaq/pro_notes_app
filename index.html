@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro Notes — Modern Notes App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light">
+  <!-- Navbar -->
+  <header class="nav">
+    <button id="hamburgerBtn" class="hamburger" title="Toggle menu">☰</button>
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>Pro Notes</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23C15.99 6.01 13.98 4 11.5 4S7.01 6.01 7.01 9.5 9.02 15 11.5 15c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0s.41-1.08 0-1.49L15.5 14Zm-4 0C9.01 14 7 11.99 7 9.5S9.01 5 11.5 5 16 7.01 16 9.5 13.99 14 11.5 14Z" />
+      </svg>
+      <input id="searchInput" type="search" placeholder="Search notes, tags, titles…" />
+      <button id="searchClear" class="search-clear">✕</button>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" class="icon-btn" title="Toggle theme">🌓</button>
+      <div class="avatar" title="You"></div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="side-title">Browse</div>
+        <button id="collapseBtn" class="icon-btn" title="Collapse">⟐</button>
+      </div>
+      <div class="side-list">
+        <div class="side-item active" data-filter="all">📒 <span>All
+            Notes</span></div>
+        <div class="side-item" data-filter="favorites">⭐
+          <span>Favorites</span>
+        </div>
+        <div class="side-item" data-filter="work">💼 <span>Work</span></div>
+        <div class="side-item" data-filter="study">📚 <span>Study</span></div>
+        <div class="side-item" data-filter="personal">🏠
+          <span>Personal</span>
+        </div>
+      </div>
+      <div class="side-head" style="margin-top:16px">
+        <div class="side-title">System</div>
+      </div>
+      <div class="side-list">
+        <div class="side-item" data-filter="trash">🗑️
+          <span>Trash</span>
+        </div>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="toolbar">
+        <select id="sortSelect" class="select">
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="title">Sort: Title</option>
+        </select>
+        <div class="view-toggle" id="viewToggle">
+          <button data-view="grid" class="active">🔲 Grid</button>
+          <button data-view="list">📋 List</button>
+        </div>
+      </div>
+      <div id="emptyState" class="empty" style="display:none">
+        <div style="font-size:36px">🗒️</div>
+        <div>No notes yet. Click “+” to add your first note.</div>
+      </div>
+      <section id="notesWrap" class="grid"></section>
+    </main>
+  </div>
+
+  <!-- Floating Add Button -->
+  <button id="fab" class="fab" title="Add note">＋</button>
+
+  <!-- Modal Sheet -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle">New Note</h2>
+      <div class="form">
+        <div class="row">
+          <input id="titleInput" class="input" placeholder="Note title" aria-label="Note title" />
+          <select id="tagInput" class="select2" aria-label="Select tag">
+            <option value="work">Work</option>
+            <option value="study">Study</option>
+            <option value="personal">Personal</option>
+          </select>
+        </div>
+        <textarea id="descInput" class="textarea" placeholder="Write your note…"
+          aria-label="Note description"></textarea>
+        <label style="display:flex;align-items:center;gap:10px;color:var(--muted)">
+          <input id="favInput" type="checkbox" aria-label="Mark as favorite" /> Mark as favorite ⭐
+        </label>
+      </div>
+      <div class="sheet-actions">
+        <button id="deleteBtn" class="btn danger-btn" style="display:none" aria-label="Delete note">Delete</button>
+        <div class="spacer"></div>
+        <button id="cancelBtn" class="btn ghost" aria-label="Cancel">Cancel</button>
+        <button id="saveBtn" class="btn primary" aria-label="Save note">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
